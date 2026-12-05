@@ -1,0 +1,18 @@
+# build output and downloads
+dist/
+packages/
+node_modules/
+*.zip
+# local logs and reports (may contain your Windows user name)
+diag.txt
+report.txt
+fix-result.txt
+npm-log.txt
+# leftovers from an earlier fix
+fix.cmd
+fix.ps1
+# certificates and keys
+*.cer
+*.pfx
+*.p12
+*.key
