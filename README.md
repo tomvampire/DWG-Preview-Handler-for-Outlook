@@ -17,6 +17,8 @@ Gỡ: `uninstall.cmd`. Báo lỗi: chạy `log.cmd` và xem `report.txt`.
 Chi tiết: [HUONG-DAN.txt](HUONG-DAN.txt)
 
 ## Lưu ý
+- Chỉ đăng ký cho `.dwg` và `.dxf`. Nếu đã có trình xem khác cho hai loại này, `install.cmd` sẽ hỏi trước. `check.cmd` liệt kê trạng thái hiện tại.
+- Trình xem chạy trong tiến trình `prevhost.exe` riêng (AppID riêng), không dùng chung với các trình xem khác.
 - `install.cmd` ghi vào `C:\Program Files\DwgPreview` và registry toàn máy.
 - Trình xem có thể tải font từ Internet (cdn.jsdelivr.net).
 - Bản vẽ có thể hiển thị khác AutoCAD.

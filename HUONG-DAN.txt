@@ -1,0 +1,45 @@
+DWG PREVIEW cho Outlook 2019 (Windows)
+======================================
+CHUẨN BỊ (một lần)
+ - Cài Node.js 22 LTS trở lên: https://nodejs.org
+ - Windows 10/11 có .NET Framework 4.7.2 trở lên
+ - Microsoft Edge WebView2 Runtime (nếu máy chưa có, tải từ trang Microsoft)
+ - Có Internet khi build
+
+CÀI ĐẶT
+ 1. Chuột phải file zip > Properties > đánh dấu "Unblock" (nếu có) > OK, rồi giải nén.
+ 2. Đóng Outlook.
+ 3. Bấm đúp build.cmd, chờ dòng "Build OK".
+ 4. Bấm đúp install.cmd, chọn Yes khi Windows hỏi quyền quản trị, chờ dòng "Installed".
+ 5. Mở Outlook, bấm một lần vào file .dwg đính kèm.
+
+THỬ NHANH KHÔNG CẦN OUTLOOK
+ Mở File Explorer, bật Preview pane (Alt+P), chọn một file .dwg.
+
+GỠ: đóng Outlook, bấm đúp uninstall.cmd.
+
+NẾU LỖI
+ - build.cmd báo đỏ: chụp toàn bộ cửa sổ và gửi lại.
+ - "This file cannot be previewed": chạy lại install.cmd, khởi động lại máy.
+   Kiểm tra Outlook: File > Options > Trust Center > Trust Center Settings >
+   Attachment Handling > Attachment and Document Previewers, mục "DWG Preview Handler" phải được bật.
+ - Vẫn lỗi: bấm đúp log.cmd rồi gửi file report.txt.
+ - Khung tối, có thông báo lỗi: chụp thông báo và gửi lại.
+
+LƯU Ý
+ - Bản vẽ được xử lý trên máy. Trình xem có thể tải font từ Internet (cdn.jsdelivr.net),
+   nên chữ có thể khác AutoCAD hoặc thiếu khi không có mạng.
+ - Thư viện đọc DWG (LibreDWG) có giấy phép GPL-3.0 và hỗ trợ đối tượng còn hạn chế.
+   Luôn dùng AutoCAD khi cần kiểm tra chính xác.
+ - Máy công ty có thể chặn script hoặc DLL tự build: hỏi bộ phận IT.
+
+AN TOÀN VỚI PHẦN MỀM KHÁC
+ - Trình xem chỉ nhận file .dwg và .dxf. Không đổi trình xem PDF hay add-in Outlook.
+ - Nếu phần mềm khác đang xem trước DWG/DXF, install.cmd sẽ hỏi trước khi thay.
+ - Mỗi lần cài, danh sách trước khi cài được lưu vào backup-<ngày giờ>.txt (chỉ để đối chiếu).
+ - check.cmd: xem danh sách trình xem và add-in hiện tại (chỉ đọc).
+ - Bản này không tắt prevhost.exe. Nếu báo "File is in use": đóng Outlook, tắt khung xem trước
+   của Explorer (Alt+P) hoặc khởi động lại máy rồi chạy lại. Khi đó chưa có gì bị thay đổi.
+ - Bản 1.1.0: trình xem chạy trong tiến trình prevhost.exe RIÊNG (AppID riêng), tách khỏi Foxit, Office...
+   Nếu treo hoặc lỗi, chỉ ảnh hưởng chính nó. Nâng cấp từ bản cũ: chỉ cần chạy lại install.cmd
+   (không cần gỡ). Nếu Outlook báo "no previewer" hoặc lỗi nạp, chạy diagnose.cmd và gửi diag.txt.

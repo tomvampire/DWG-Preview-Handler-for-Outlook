@@ -16,3 +16,5 @@ fix.ps1
 *.pfx
 *.p12
 *.key
+backup-*.txt
+preview-check.txt
