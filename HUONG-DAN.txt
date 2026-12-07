@@ -1,4 +1,4 @@
-DWG PREVIEW cho Outlook 2019 (Windows)
+DWG PREVIEW cho Outlook 2019 (Windows)  -  English: GUIDE.txt
 ======================================
 CHUẨN BỊ (một lần)
  - Cài Node.js 22 LTS trở lên: https://nodejs.org

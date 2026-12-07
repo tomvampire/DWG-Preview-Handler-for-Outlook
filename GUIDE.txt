@@ -1,0 +1,53 @@
+DWG PREVIEW for Outlook classic (Windows)
+=========================================
+English guide. Vietnamese: HUONG-DAN.txt
+
+REQUIREMENTS (one time)
+ - Windows 10/11 with .NET Framework 4.7.2 or later
+ - Microsoft Edge WebView2 Runtime (download from Microsoft if missing)
+ - To build from source only: Node.js 22 LTS or later (https://nodejs.org) and Internet
+
+INSTALL (from a release zip)
+ 1. Right-click the zip > Properties > tick "Unblock" (if shown) > OK, then extract.
+ 2. Close Outlook.
+ 3. Double-click install.cmd, choose Yes at the administrator prompt, wait for "Installed".
+ 4. Open Outlook and click a .dwg attachment once.
+
+INSTALL (from source)
+ 1. Double-click build.cmd and wait for "Build OK". (A yellow warning about chunk size is harmless.)
+ 2. Continue with install step 2 above.
+
+QUICK TEST WITHOUT OUTLOOK
+ Open File Explorer, turn on the Preview pane (Alt+P) and select a .dwg file.
+
+UPGRADE
+ Run install.cmd again. You do not need to uninstall first.
+
+UNINSTALL
+ Close Outlook and double-click uninstall.cmd.
+
+IF SOMETHING GOES WRONG
+ - build.cmd shows red text: copy the whole window and report it.
+ - "This file cannot be previewed": run install.cmd again and restart Windows.
+   In Outlook check File > Options > Trust Center > Trust Center Settings >
+   Attachment Handling > Attachment and Document Previewers: "DWG Preview Handler" must be ticked.
+ - Still failing: run diagnose.cmd (writes diag.txt) and log.cmd (writes report.txt) and send both.
+   They may contain your Windows user name.
+ - Dark pane with an error message: copy the message and report it.
+ - "File is in use": close Outlook and Explorer preview panes (Alt+P) or restart Windows, then run
+   again. Nothing was changed when this message appears.
+
+NOTES
+ - Drawings are processed locally. The viewer may download fonts from the Internet
+   (cdn.jsdelivr.net), so text may differ from AutoCAD or be missing when offline.
+ - The DWG library (LibreDWG) is GPL-3.0 licensed and supports a limited set of objects.
+   Always use AutoCAD when you need an accurate check.
+ - Company computers may block self-built scripts or DLLs: ask your IT department.
+
+SAFETY WITH OTHER SOFTWARE
+ - Only .dwg and .dxf are registered. The PDF previewer and Outlook add-ins are not changed.
+ - If another product already previews DWG/DXF, install.cmd asks before replacing it.
+ - Before each install the list of previewers is saved to backup-<date time>.txt (for comparison only).
+ - check.cmd shows the current list of previewers and add-ins (read-only).
+ - Since 1.1.0 the handler runs in its OWN prevhost.exe process (own AppID), separate from Foxit,
+   Office and others. A hang or crash only affects this handler. No shared process is ever killed.

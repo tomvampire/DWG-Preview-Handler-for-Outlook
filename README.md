@@ -1,27 +1,48 @@
-# DWG Preview cho Outlook classic
+**English** | [Tiếng Việt](README.vi.md)
 
-Preview Handler cho Windows: bấm vào file `.dwg` / `.dxf` đính kèm để xem ngay trong khung đọc thư.
+# DWG Preview Handler for Outlook (classic)
 
-## Yêu cầu
-- Windows 10/11, Outlook classic (đã dùng thử với Outlook 2019 64-bit)
-- .NET Framework 4.7.2 trở lên, Microsoft Edge WebView2 Runtime
-- Quyền quản trị để cài
-- Để build: Node.js 22 trở lên và Internet
+View `.dwg` and `.dxf` attachments directly in the Outlook reading pane, the same way PDF attachments are previewed. It is a Windows Preview Handler, not an Outlook add-in, so it also works in File Explorer's preview pane.
 
-## Build và cài
-1. Chạy `build.cmd`
-2. Đóng Outlook, chạy `install.cmd`
+## Requirements
+- Windows 10/11 and **Outlook classic** (developed and tested with Outlook 2019, 64-bit)
+- .NET Framework 4.7.2 or later, Microsoft Edge WebView2 Runtime
+- Administrator rights to install
+- To build from source: Node.js 22 or later and an Internet connection
 
-Gỡ: `uninstall.cmd`. Báo lỗi: chạy `log.cmd` và xem `report.txt`.
+It does **not** work in new Outlook, Outlook on the web, Outlook for Mac or mobile, because they do not support Windows Preview Handlers.
 
-Chi tiết: [HUONG-DAN.txt](HUONG-DAN.txt)
+## Install
+**From a release (no build needed):**
+1. Download `DwgPreview-vX.Y.Z.zip` from [Releases](../../releases). Do not use "Source code (zip)", it has no built files.
+2. Right-click the zip > Properties > tick **Unblock** (if shown) > OK, then extract it.
+3. Close Outlook, run `install.cmd` and choose **Yes** at the administrator prompt.
+4. Open Outlook and click a `.dwg` attachment.
 
-## Lưu ý
-- Chỉ đăng ký cho `.dwg` và `.dxf`. Nếu đã có trình xem khác cho hai loại này, `install.cmd` sẽ hỏi trước. `check.cmd` liệt kê trạng thái hiện tại.
-- Trình xem chạy trong tiến trình `prevhost.exe` riêng (AppID riêng), không dùng chung với các trình xem khác.
-- `install.cmd` ghi vào `C:\Program Files\DwgPreview` và registry toàn máy.
-- Trình xem có thể tải font từ Internet (cdn.jsdelivr.net).
-- Bản vẽ có thể hiển thị khác AutoCAD.
+**From source:** run `build.cmd` first, then `install.cmd`.
 
-## Giấy phép
-GPL-3.0 (dùng LibreDWG).
+Uninstall: close Outlook and run `uninstall.cmd`.
+
+## Safety
+- Registers only for `.dwg` and `.dxf`. It does not change the PDF previewer or any Outlook add-in.
+- If another product already previews DWG/DXF, `install.cmd` asks before replacing it, and `uninstall.cmd` restores it.
+- Runs in its own `prevhost.exe` process (own AppID), so a hang or crash does not affect other previewers. It never kills shared processes.
+- `check.cmd` lists the current previewers and Outlook add-ins (read-only). `install.cmd` prints what it changed.
+- If a file is in use, the installer stops without changing anything. Close Outlook and Explorer preview panes, or restart Windows, then run it again.
+- Create a restore point before installing on an important machine.
+
+## Troubleshooting
+| Symptom | What to do |
+|---|---|
+| "no previewer installed" | Run `install.cmd` again as administrator, then restart. In Outlook: File > Options > Trust Center > Trust Center Settings > Attachment Handling > Attachment and Document Previewers, "DWG Preview Handler" must be ticked |
+| Still not working | Run `diagnose.cmd` and `log.cmd`, then read `diag.txt` and `report.txt` (they may contain your Windows user name) |
+
+More detail: [GUIDE.txt](GUIDE.txt) (English), [HUONG-DAN.txt](HUONG-DAN.txt) (Vietnamese).
+
+## Limitations
+- Drawings are rendered by an open-source library, not AutoCAD. Some objects, fonts, hatches or blocks may look different or be missing, and very large files may not open. Always use AutoCAD for accurate checking.
+- The viewer may download fonts from the Internet (cdn.jsdelivr.net), so text can differ offline.
+- The release files are not code-signed, so Windows may show a warning.
+
+## License
+GPL-3.0, because it uses LibreDWG. See [LICENSE](LICENSE).
